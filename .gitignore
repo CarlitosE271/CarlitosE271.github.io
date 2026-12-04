@@ -1,0 +1,4 @@
+# Archivos que crea el sistema operativo y no deben subirse
+Thumbs.db
+desktop.ini
+.DS_Store
