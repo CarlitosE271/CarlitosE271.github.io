@@ -358,6 +358,22 @@ a.medal:hover { background: color-mix(in srgb, var(--accent) 8%, var(--paper)); 
 .legend .k.done { background: var(--accent); border-color: var(--accent); }
 .legend .k.current { border: 1.5px dashed var(--accent); }
 
+
+/* =========================================================
+   6g. EXPERIENCE + THESIS DIAGRAMS
+   ========================================================= */
+.job { border: 1px solid var(--ink); background: var(--paper); padding: 22px 24px; }
+.job-head { display: flex; justify-content: space-between; align-items: start; gap: 16px; flex-wrap: wrap; }
+.job h3 { margin: 0; font-size: 22px; font-weight: 600; }
+.job .job-org { margin: 2px 0 0; color: var(--accent); font-weight: 500; }
+.job .when { font-family: var(--mono); font-size: 13px; color: var(--ink-2); }
+.job p { color: var(--ink-2); margin: 12px 0 8px; max-width: 760px; }
+.job ul { margin: 0; padding-left: 20px; color: var(--ink); }
+.job li { margin: 4px 0; }
+.thumb .dofl { fill: none; stroke: var(--accent); stroke-width: 1.4; }
+.thumb .pts circle { fill: var(--paper); stroke: var(--accent); stroke-width: 1.4; }
+.timeline p a { color: var(--accent); }
+
 /* =========================================================
    8. RESPONSIVE + ACCESSIBILITY
    ========================================================= */
@@ -393,6 +409,7 @@ a.medal:hover { background: color-mix(in srgb, var(--accent) 8%, var(--paper)); 
   <div class="wrap">
     <a class="logo" href="#top">CF<span>/</span>ENG</a>
     <ul>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#achievements">Achievements</a></li>
       <li><a href="#journey">Journey</a></li>
@@ -406,7 +423,7 @@ a.medal:hover { background: color-mix(in srgb, var(--accent) 8%, var(--paper)); 
   <div class="wrap">
     <div class="hero-top">
       <div>
-        <div class="eyebrow">Mechanical engineering, UAEMéx</div>
+        <div class="eyebrow">Mechanical engineering, UAEMéx | Graduating July 2027</div>
         <h1>Carlos Franco</h1>
         <p class="role">I build AI and software tools for mechanical design.</p>
         <p class="intro">AI agents that generate CAD, Python models of mechanical and thermal systems, and working prototypes to test them. <span class="motto">Physics first, then AI.</span></p>
@@ -446,8 +463,23 @@ a.medal:hover { background: color-mix(in srgb, var(--accent) 8%, var(--paper)); 
 </header>
 
 <main class="wrap">
+  <section class="block" id="experience">
+    <h2><span class="num">01</span>Experience</h2>
+    <article class="job">
+      <div class="job-head">
+        <div><h3>AI Lead</h3><p class="job-org">Elemento Carbón, Toluca</p></div>
+        <span class="when">Aug 2026 – present</span>
+      </div>
+      <p>Engineering studio that designs and builds carbon-fiber and aerospace parts. I joined as an intern and now lead the company's AI projects.</p>
+      <ul>
+        <li>Weather-based prediction of the bending moment on telescopic security masts deployed in hostile environments.</li>
+        <li>Limit-switch sensing upgrades and redundancy systems for electrical failure on the same masts.</li>
+        <li>Mechatronics course projects for the company's partnership with UVM (Universidad del Valle de México).</li>
+      </ul>
+    </article>
+  </section>
   <section class="block" id="projects">
-    <h2><span class="num">01</span>Projects</h2>
+    <h2><span class="num">02</span>Projects</h2>
     <p class="lead">Selected work, from AI tools to hardware prototypes.</p>
 
     <div class="filters" role="group" aria-label="Filter projects">
@@ -481,9 +513,11 @@ a.medal:hover { background: color-mix(in srgb, var(--accent) 8%, var(--paper)); 
         <h3>Generative AI agent for air-conditioning duct design</h3>
         <p>Given two connection ports and the 3D environment, the system finds a collision-free route and generates a hollow, manufacturable duct. A local LLM agent pauses for the engineer to approve every major decision and logs each one for audit. A neural cost field steers the A* route away from hot and electrical components, and the path is smoothed with tangent arcs before CadQuery builds the solid.</p>
         <dl class="specs">
-          <div><dt>Client</dt><dd class="pending">[Automotive OEM, name pending confirmation]</dd></div>
+          <div><dt>Client</dt><dd>Automotive OEM (Mexico), university project</dd></div>
           <div><dt>Status</dt><dd>Prototype presented to the client. Public demo and video available.</dd></div>
-          <div><dt>Role</dt><dd>Team of 3. I led the project and built the agent, RAG, neural cost field, route smoothing and CAD generation. A teammate implemented the A* core.</dd></div>
+          <div><dt>Results</dt><dd>On 3 real reference ducts provided by the OEM, the generated geometry matched the ports within 2.2 mm and 2.1°, with a 9–12% median cross-section area error. Backed by 309 automated tests.</dd></div>
+          <div><dt>Cost field</dt><dd>In a synthetic test case, the route kept 162% more distance from hot components for only 5.7% more length.</dd></div>
+          <div><dt>Role</dt><dd>Team lead, team of 3. I built the agent, RAG, neural cost field, route smoothing and CAD generation. A teammate implemented the A* core.</dd></div>
           <div><dt>Stack</dt><dd>Python, LangGraph, Llama 3.1 (Ollama), Keras MLP, 3D A*, CadQuery, pytest</dd></div>
         </dl>
         <div class="links">
@@ -579,15 +613,78 @@ a.medal:hover { background: color-mix(in srgb, var(--accent) 8%, var(--paper)); 
         <h3>Nose landing gear: dynamics, machine design and prototype</h3>
         <p>A four-degree-of-freedom model of the landing impact, solved in Python with SciPy, feeds a modular, object-oriented library that checks the machine elements: the helical spring, the bearing, the shaft sections (singularity functions and ASME fatigue) and the fillet welds. A static FEA in SolidWorks complemented the analysis, and we built a working retractable prototype driven by a 12 V linear actuator.</p>
         <dl class="specs">
-          <div><dt>Role</dt><dd>Team of 3. I proposed the design, sourced the materials and wrote the dynamic model, Python library and analysis. A teammate built the SolidWorks model, ran the FEA and manufactured the prototype.</dd></div>
+          <div><dt>Role</dt><dd>Team lead, team of 3. I proposed the design, sourced the materials and wrote the dynamic model, Python library and analysis. A teammate built the SolidWorks model, ran the FEA and manufactured the prototype.</dd></div>
           <div><dt>Stack</dt><dd>Python, SciPy, NumPy, SolidWorks Simulation, Norton/ASME/AISC</dd></div>
         </dl>
         <div class="links"><a class="btn" data-link="demRepo" target="_blank" rel="noopener">Code</a></div>
       </article>
 
-      <!-- ===== PRJ-03 · Capillary bioreactor ===== -->
-      <article class="card" data-tags="mech fluids">
-        <div class="card-head"><span>PRJ-03</span><span class="tags">Mechanical / CFD / Microgravity</span></div>
+      <!-- ===== PRJ-03 · Thesis Goswami ===== -->
+      <article class="card" data-tags="ai thermal">
+        <div class="card-head"><span>PRJ-03</span><span class="tags">AI / Thermal / Optimization</span></div>
+        <div class="thumb media paper">
+          <svg data-view="cycle" viewBox="0 0 340 220" aria-label="Simplified Goswami cycle: boiler and rectifier, superheater, turbine, refrigeration heat exchanger, absorber, pump and recovery heat exchanger">
+            <g class="box"><rect x="20" y="22" width="84" height="40"/><text x="62" y="40" class="sub">boiler +</text><text x="62" y="53" class="sub">rectifier</text></g>
+            <g class="box"><rect x="150" y="26" width="76" height="32"/><text x="188" y="46" class="sub">superheater</text></g>
+            <path class="tube acc" d="M258,52 L310,72 L310,128 L258,148 Z"/><text x="284" y="104" class="sub c">turbine</text>
+            <g class="box acc"><rect x="150" y="160" width="76" height="32"/><text x="188" y="180" class="sub">cooling</text></g>
+            <g class="box"><rect x="20" y="156" width="84" height="40"/><text x="62" y="180" class="sub">absorber</text></g>
+            <g class="box"><rect x="28" y="96" width="68" height="28"/><text x="62" y="114" class="sub">recovery</text></g>
+            <circle class="tube" cx="122" cy="136" r="9"/><text x="122" y="140" class="sub c">P</text>
+            <g class="arr">
+              <path d="M104,42 L148,42" marker-end="url(#ar)"/>
+              <path d="M226,42 L256,56" marker-end="url(#ar)"/>
+              <path d="M258,146 L228,170" marker-end="url(#ar)"/>
+              <path d="M150,176 L106,176" marker-end="url(#ar)"/>
+              <path d="M104,166 L118,145" marker-end="url(#ar)"/>
+              <path d="M122,127 L122,112 L98,112" marker-end="url(#ar)"/>
+              <path d="M76,96 L76,64" marker-end="url(#ar)"/>
+              <path d="M48,62 L48,94" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+              <path d="M48,124 L48,154" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+            </g>
+            <path class="dofl" d="M310,100 L334,100" marker-end="url(#ar)"/><text x="322" y="92" class="sub c">W</text>
+            <path class="dofl" d="M188,214 L188,194" marker-end="url(#ar)"/><text x="202" y="212" class="sub">Q cool</text>
+            <text x="126" y="36" class="sub c">NH₃</text><text x="14" y="138" class="sub">weak</text>
+          </svg>
+          <svg data-view="opt" hidden viewBox="0 0 340 220" aria-label="Workflow: 5,000 Latin Hypercube cases, REFPROP model, neural-network surrogates, NSGA-II and an illustrative Pareto front">
+            <g class="box"><rect x="6" y="14" width="74" height="34"/><text x="43" y="29" class="sub">5,000 LHS</text><text x="43" y="41" class="sub">cases</text></g>
+            <g class="box"><rect x="90" y="14" width="74" height="34"/><text x="127" y="29" class="sub">REFPROP</text><text x="127" y="41" class="sub">model</text></g>
+            <g class="box acc"><rect x="174" y="14" width="74" height="34"/><text x="211" y="29" class="sub">NN</text><text x="211" y="41" class="sub">R² &gt; 0.98</text></g>
+            <g class="box acc"><rect x="258" y="14" width="74" height="34"/><text x="295" y="35" class="sub">NSGA-II</text></g>
+            <g class="arr"><path d="M80,31 L88,31" marker-end="url(#ar)"/><path d="M164,31 L172,31" marker-end="url(#ar)"/><path d="M248,31 L256,31" marker-end="url(#ar)"/></g>
+            <path class="axisl" d="M40,200 L320,200 M40,200 L40,66"/>
+            <path class="sig" d="M60,78 C110,86 170,110 210,140 C240,162 270,180 304,190"/>
+            <g class="pts"><circle cx="60" cy="78" r="3"/><circle cx="92" cy="83" r="3"/><circle cx="128" cy="94" r="3"/><circle cx="164" cy="110" r="3"/><circle cx="196" cy="130" r="3"/><circle cx="226" cy="152" r="3"/><circle cx="258" cy="172" r="3"/><circle cx="290" cy="186" r="3"/></g>
+            <text x="180" y="214" class="sub c">net power →</text><text x="46" y="70" class="sub">cooling</text>
+            <text x="56" y="172" class="sub">95% of Pareto designs</text><text x="56" y="185" class="sub">confirmed by the full model</text>
+          </svg>
+          <div class="views" role="group" aria-label="Choose view">
+            <button data-show="cycle" aria-pressed="true">Cycle</button>
+            <button data-show="opt" aria-pressed="false">Optimization</button>
+          </div>
+        </div>
+        <h3>Goswami cycle: energy, exergy and surrogate-based optimization</h3>
+        <p>My bachelor's thesis. A REFPROP-based energy and exergy model of the Goswami ammonia-water combined power and cooling cycle, validated against a published optimum within 4.1% on 18 quantities. Neural-network surrogates trained on 5,000 Latin Hypercube cases are coupled to NSGA-II to find the best designs.</p>
+        <dl class="specs">
+          <div><dt>Finding</dt><dd>For chilled water, power-only operation plus an electric chiller yields 20–120% more cooling than cogeneration at equal net power.</dd></div>
+          <div><dt>Results</dt><dd>Surrogates with test R² &gt; 0.98. 95% of the Pareto designs confirmed by the full model.</dd></div>
+          <div><dt>Status</dt><dd>Thesis in progress. Journal article in preparation.</dd></div>
+          <div><dt>Stack</dt><dd>Python, REFPROP, neural networks, Latin Hypercube sampling, NSGA-II</dd></div>
+        </dl>
+      </article>
+    </div>
+
+    <div class="more-head">
+      <h3 class="subhead">More projects</h3>
+      <div class="more-nav">
+        <button class="filter" data-scroll="-1" aria-label="Scroll left">←</button>
+        <button class="filter" data-scroll="1" aria-label="Scroll right">→</button>
+      </div>
+    </div>
+    <div class="more" tabindex="0" aria-label="More projects, scroll horizontally">
+      <!-- ===== PRJ-04 · Capillary bioreactor ===== -->
+      <article class="card mini" data-tags="mech fluids">
+        <div class="card-head"><span>PRJ-04</span><span class="tags">Mechanical / CFD / Microgravity</span></div>
         <div class="thumb media">
           <img src="assets/img/capillary-bioreactor.jpg" alt="CAD model of the capillary bioreactor: teardrop cup, lid and filters" loading="lazy" data-view="model">
           <video data-view="cfd" src="assets/video/capillary-bioreactor-cfd.mp4" poster="assets/video/capillary-bioreactor-cfd-poster.jpg"
@@ -609,19 +706,10 @@ a.medal:hover { background: color-mix(in srgb, var(--accent) 8%, var(--paper)); 
           <a class="btn" href="https://grabcad.com/challenges/3d-printable-bioreactor-for-deep-space-food-production/results" target="_blank" rel="noopener">Results</a>
         </div>
       </article>
-    </div>
 
-    <div class="more-head">
-      <h3 class="subhead">More projects</h3>
-      <div class="more-nav">
-        <button class="filter" data-scroll="-1" aria-label="Scroll left">←</button>
-        <button class="filter" data-scroll="1" aria-label="Scroll right">→</button>
-      </div>
-    </div>
-    <div class="more" tabindex="0" aria-label="More projects, scroll horizontally">
-      <!-- ===== PRJ-04 · HET ===== -->
+      <!-- ===== PRJ-05 · HET ===== -->
       <article class="card mini" data-tags="mech fluids">
-        <div class="card-head"><span>PRJ-04</span><span class="tags">Mechanical / Fluids / Aerospace</span></div>
+        <div class="card-head"><span>PRJ-05</span><span class="tags">Mechanical / Fluids / Aerospace</span></div>
         <div class="thumb">
           <svg viewBox="0 0 320 150" aria-label="Schematic of a hypervelocity expansion tunnel: driver, driven tube, acceleration tube and test section">
             <rect class="tube" x="14" y="60" width="62" height="30"/>
@@ -645,9 +733,9 @@ a.medal:hover { background: color-mix(in srgb, var(--accent) 8%, var(--paper)); 
         </div>
       </article>
 
-      <!-- ===== PRJ-05 · Smart microalgae bioreactor ===== -->
+      <!-- ===== PRJ-06 · Smart microalgae bioreactor ===== -->
       <article class="card mini" data-tags="ai">
-        <div class="card-head"><span>PRJ-05</span><span class="tags">AI / IoT / Bioprocess</span></div>
+        <div class="card-head"><span>PRJ-06</span><span class="tags">AI / IoT / Bioprocess</span></div>
         <div class="thumb">
           <svg viewBox="0 0 340 170" aria-label="Data pipeline: bioreactor jar with sensors, ESP32, Wi-Fi to Google Sheets, CSV and deep learning model">
             <rect class="tube" x="18" y="52" width="58" height="84" rx="6"/>
@@ -669,15 +757,15 @@ a.medal:hover { background: color-mix(in srgb, var(--accent) 8%, var(--paper)); 
         <p>A Spirulina bioreactor built from a 120 mL jar, a 5 V air pump and an ESP32 that streamed temperature, light and gas readings to Google Sheets over Wi-Fi for about 40 hours (15,819 samples). On a public Kaggle dataset, a regression network predicts algae population (R² = 0.96), and permutation importance shows light dominates growth by orders of magnitude.</p>
         <dl class="specs">
           <div><dt>Lesson</dt><dd>Auditing our own data showed the low-cost gas sensor was uncalibrated (about 10 ppm "CO₂" against roughly 420 ppm in air) and the light sensor was saturated. Next version: calibrated sensors and a direct biomass measurement as the growth label.</dd></div>
-          <div><dt>Role</dt><dd>Team of 2. I built the prototype, firmware, data pipeline and models</dd></div>
+          <div><dt>Role</dt><dd>Team lead, team of 2. I built the prototype, firmware, data pipeline and models</dd></div>
           <div><dt>Stack</dt><dd>ESP32, Arduino, Google Apps Script, Python, TensorFlow/Keras</dd></div>
         </dl>
         <div class="links"><a class="btn" data-link="bioIotRepo" target="_blank" rel="noopener">Code</a></div>
       </article>
 
-      <!-- ===== PRJ-06 · Surface EMG ===== -->
+      <!-- ===== PRJ-07 · Surface EMG ===== -->
       <article class="card mini" data-tags="signals">
-        <div class="card-head"><span>PRJ-06</span><span class="tags">Biomedical / Signals / Arduino</span></div>
+        <div class="card-head"><span>PRJ-07</span><span class="tags">Biomedical / Signals / Arduino</span></div>
         <div class="thumb media paper">
           <svg data-view="signal" viewBox="0 0 300 200" aria-label="Pipeline from electrodes to servomotor, and a muscle-activity envelope crossing the 250 threshold that triggers the servo">
             <g class="box"><rect x="4" y="10" width="66" height="30"/><text x="37" y="29" class="sub">electrodes</text></g>
@@ -711,7 +799,7 @@ a.medal:hover { background: color-mix(in srgb, var(--accent) 8%, var(--paper)); 
     </div>
   </section>
   <section class="block" id="achievements">
-    <h2><span class="num">02</span>Achievements</h2>
+    <h2><span class="num">03</span>Achievements</h2>
     <div class="medals">
       <a class="medal" href="https://grabcad.com/challenges/hypervelocity-expansion-tunnel-for-human-rated-entry-vehicles/results" target="_blank" rel="noopener">
         <span class="big">5<sup>th</sup></span>
@@ -736,7 +824,7 @@ a.medal:hover { background: color-mix(in srgb, var(--accent) 8%, var(--paper)); 
     </div>
   </section>
   <section class="block" id="journey">
-    <h2><span class="num">03</span>Journey</h2>
+    <h2><span class="num">04</span>Journey</h2>
     <p class="lead">My revision history so far.</p>
     <ol class="timeline">
       <li><span class="rev">REV A</span><span class="when">Jun – Jul 2023</span>
@@ -753,10 +841,14 @@ a.medal:hover { background: color-mix(in srgb, var(--accent) 8%, var(--paper)); 
         <h3>International Air and Space Program</h3>
         <p>Completed AEXA's IASP 2025 in Houston, including a visit to Space Center Houston, the visitor center of NASA's Johnson Space Center.</p>
         <div class="jphotos"><img src="assets/img/iasp-shuttle.jpg" alt="In front of the shuttle replica Independence on its carrier aircraft at Space Center Houston" loading="lazy"><img src="assets/img/iasp-certificate.jpg" alt="Holding the IASP 2025 certificate of completion at Space Center Houston" loading="lazy"></div><p class="jcap">Independence Plaza, and the IASP 2025 certificate at Space Center Houston</p></li>
-      <li class="now"><span class="rev">REV E</span><span class="when">Now</span>
+      <li><span class="rev">REV E</span><span class="when">Aug 2026</span>
+        <h3>AI Lead at Elemento Carbón</h3>
+        <p>Joined a carbon-fiber and aerospace engineering studio as an intern and now lead its AI projects. <a href="#experience">See experience</a>.</p></li>
+      <li class="now"><span class="rev">REV F</span><span class="when">Now</span>
         <h3>Work in progress</h3>
+        <p>Coursework completed. Expected graduation: July 2027.</p>
         <div class="tracker">
-          <div class="wo"><div class="wo-title"><strong>Bachelor's thesis: Goswami cycle</strong><span>Combined power and cooling cycle</span></div><ol class="stages"><li class="done">Research</li><li class="done">Model</li><li class="done">Programming</li><li class="done">Validation</li><li class="current">Write-up</li><li class="">Defense</li></ol></div>
+          <div class="wo"><div class="wo-title"><strong>Bachelor's thesis: Goswami cycle</strong><span>Energy, exergy and surrogate-based optimization. Journal article in preparation.</span></div><ol class="stages"><li class="done">Research</li><li class="done">Model</li><li class="done">Programming</li><li class="done">Validation</li><li class="current">Write-up</li><li class="">Defense</li></ol></div>
           <div class="wo"><div class="wo-title"><strong>C-MAPSS: remaining useful life</strong><span>Predictive maintenance for turbofan engines</span></div><ol class="stages"><li class="current">Data exploration</li><li class="">Features</li><li class="">Model</li><li class="">Evaluation</li><li class="">Write-up</li></ol></div>
           <div class="wo"><div class="wo-title"><strong>Lean Six Sigma Yellow Belt</strong><span>Certification</span></div><ol class="stages"><li class="done">Enrolled</li><li class="current">Course</li><li class="">Exam</li></ol></div>
           <p class="legend"><span class="k done"></span>done <span class="k current"></span>in progress <span class="k"></span>next</p>
@@ -764,7 +856,7 @@ a.medal:hover { background: color-mix(in srgb, var(--accent) 8%, var(--paper)); 
     </ol>
   </section>
   <section class="block" id="certifications">
-    <h2><span class="num">04</span>Certifications</h2>
+    <h2><span class="num">05</span>Certifications</h2>
     <p class="lead">Laid out like a drawing's parts list, grouped by what matters most for the work I do.</p>
     <div class="bom-wrap">
       <table class="bom">
@@ -778,27 +870,31 @@ a.medal:hover { background: color-mix(in srgb, var(--accent) 8%, var(--paper)); 
           <tr><td class="mono">05</td><td>Data Scientist: Machine Learning (career path)</td><td>Codecademy</td><td class="mono date">Jul 2025</td></tr>
         </tbody>
         <tbody>
+          <tr class="group"><th colspan="4">Languages</th></tr>
+          <tr><td class="mono">06</td><td>TOEFL iBT: 90/120 (CEFR B2)</td><td>ETS</td><td class="mono date">Aug 2026</td></tr>
+        </tbody>
+        <tbody>
           <tr class="group"><th colspan="4">Engineering and industry</th></tr>
-          <tr><td class="mono">06</td><td>UR20/UR30 e-Learning</td><td>Universal Robots Academy</td><td class="mono date">Oct 2025</td></tr>
-          <tr><td class="mono">07</td><td>SAP S/4HANA supply chain (MM, PP, SD), 30 h</td><td>SAP Next-Gen Student Recognition Award, Tec de Monterrey</td><td class="mono date">Jun 2025</td></tr>
-          <tr><td class="mono">08</td><td>Lean Six Sigma White Belt</td><td>Value Academy, endorsed by ILSSG</td><td class="mono date">Nov 2026</td></tr>
+          <tr><td class="mono">07</td><td>UR20/UR30 e-Learning</td><td>Universal Robots Academy</td><td class="mono date">Oct 2025</td></tr>
+          <tr><td class="mono">08</td><td>SAP S/4HANA supply chain (MM, PP, SD), 30 h</td><td>SAP Next-Gen Student Recognition Award, Tec de Monterrey</td><td class="mono date">Jun 2025</td></tr>
+          <tr><td class="mono">09</td><td>Lean Six Sigma White Belt</td><td>Value Academy, endorsed by ILSSG</td><td class="mono date">Nov 2026</td></tr>
         </tbody>
         <tbody>
           <tr class="group"><th colspan="4">Networks and security</th></tr>
-          <tr><td class="mono">09</td><td>Networking Basics</td><td>Cisco Networking Academy</td><td class="mono date">Sep 2025</td></tr>
-          <tr><td class="mono">10</td><td>Introduction to Cybersecurity</td><td>Cisco Networking Academy</td><td class="mono date">Aug 2025</td></tr>
+          <tr><td class="mono">10</td><td>Networking Basics</td><td>Cisco Networking Academy</td><td class="mono date">Sep 2025</td></tr>
+          <tr><td class="mono">11</td><td>Introduction to Cybersecurity</td><td>Cisco Networking Academy</td><td class="mono date">Aug 2025</td></tr>
         </tbody>
         <tbody>
           <tr class="group"><th colspan="4">Professional skills</th></tr>
-          <tr><td class="mono">11</td><td>Employability Skills: Job Ready, 75 h, advanced level
+          <tr><td class="mono">12</td><td>Employability Skills: Job Ready, 75 h, advanced level
               <details><summary>10 modules</summary>Professionalism, interpersonal skills, self-management, workplace productivity tools, speaking and listening, problem solving and innovation, online communication and data security, customer centricity, impactful writing, self-introduction</details></td><td>Wadhwani Foundation</td><td class="mono date">Nov 2026</td></tr>
-          <tr><td class="mono">12</td><td>Learn LaTeX for Scientific Writing, 12 h</td><td>Faculty of Engineering, UAEMéx</td><td class="mono date">Jan 2026</td></tr>
+          <tr><td class="mono">13</td><td>Learn LaTeX for Scientific Writing, 12 h</td><td>Faculty of Engineering, UAEMéx</td><td class="mono date">Jan 2026</td></tr>
         </tbody>
       </table>
     </div>
   </section>
   <section class="block" id="contact">
-    <h2><span class="num">05</span>Contact</h2>
+    <h2><span class="num">06</span>Contact</h2>
     <div class="contact">
       <div class="contact-main">
         <p class="contact-big">Have a problem where physics and AI meet?</p>
@@ -807,8 +903,9 @@ a.medal:hover { background: color-mix(in srgb, var(--accent) 8%, var(--paper)); 
       </div>
       <dl class="contact-block">
         <div><dt>Location</dt><dd>Mexico, remote (UTC−6)</dd></div>
-        <div><dt>Languages</dt><dd>Spanish (native), English (C1), Mandarin (106 h studied in Taiwan)</dd></div>
+        <div><dt>Languages</dt><dd>Spanish (native) | English (TOEFL iBT 90/120, CEFR B2) | Mandarin (basic, 106 h studied in Taiwan)</dd></div>
         <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/carlos-eduardo-franco-acosta-2a7b541b9" target="_blank" rel="noopener">carlos-eduardo-franco-acosta</a></dd></div>
+        <div><dt>CV</dt><dd><a href="assets/cv/Carlos_Franco_CV.pdf" target="_blank" rel="noopener">Carlos_Franco_CV.pdf</a></dd></div>
         <div><dt>GitHub</dt><dd><a href="https://github.com/CarlitosE271" target="_blank" rel="noopener">CarlitosE271</a></dd></div>
       </dl>
     </div>
@@ -821,7 +918,7 @@ a.medal:hover { background: color-mix(in srgb, var(--accent) 8%, var(--paper)); 
 
 <script>
 /* ---------- Feature flags ---------- */
-const CV_READY = false;  // set to true when assets/cv/Carlos_Franco_CV.pdf exists
+const CV_READY = true;   // set to false to hide the button
 if (CV_READY) document.getElementById('cvBtn').hidden = false;
 document.getElementById('year').textContent = new Date().getFullYear();
 
